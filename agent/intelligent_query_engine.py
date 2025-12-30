@@ -93,7 +93,17 @@ class IntelligentQueryEngine:
             
             # 生成图表（如果需要）
             if query_plan.get("need_chart", False):
-                chart_type = query_plan.get("chart_type", "bar")
+                chart_type = query_plan.get("chart_type")  # 可能为 None，让推荐函数自动选择
+                # 如果 chart_type 为 None，使用智能推荐
+                if chart_type is None:
+                    from utils.chart import recommend_chart_type
+                    chart_type = recommend_chart_type(
+                        df=df,
+                        user_query=user_query,
+                        query_plan=query_plan
+                    )
+                    logger.info(f"自动推荐图表类型: {chart_type}")
+                
                 try:
                     chart_path = draw_chart(
                         df=df,
@@ -284,10 +294,22 @@ def create_enhanced_functions_executor():
         
         def draw_chart_wrapper(self, 
                              df: pd.DataFrame,
-                             chart_type: str = "line",
-                             title: Optional[str] = None) -> Optional[str]:
-            """生成图表（兼容原接口）"""
+                             chart_type: Optional[str] = None,
+                             title: Optional[str] = None,
+                             user_query: Optional[str] = None,
+                             query_plan: Optional[Dict[str, Any]] = None) -> Optional[str]:
+            """生成图表（兼容原接口，支持智能推荐）"""
             try:
+                # 如果 chart_type 为 None，使用智能推荐
+                if chart_type is None:
+                    from utils.chart import recommend_chart_type
+                    chart_type = recommend_chart_type(
+                        df=df,
+                        user_query=user_query,
+                        query_plan=query_plan
+                    )
+                    logger.info(f"自动推荐图表类型: {chart_type}")
+                
                 return draw_chart(df=df, chart_type=chart_type, title=title)
             except Exception as e:
                 logger.error(f"图表生成失败: {e}")

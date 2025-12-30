@@ -93,11 +93,13 @@ def test_query(question: str, verbose: bool = True):
         if query_plan.get("need_chart", False):
             if verbose:
                 print_step(7, "生成图表")
-            chart_type = query_plan.get("chart_type", "line")
+            chart_type = query_plan.get("chart_type")  # 可能为 None，让 wrapper 自动推荐
             chart_path = executor.draw_chart_wrapper(
                 df=df,
                 chart_type=chart_type,
-                title=f"查询结果 - {question[:50]}"
+                title=f"查询结果 - {question[:50]}",
+                user_query=question,
+                query_plan=query_plan
             )
             if chart_path:
                 if verbose:

@@ -182,11 +182,13 @@ async def chat(request: ChatRequest):
             # 生成图表（如果需要）
             chart_path = None
             if query_plan.get("need_chart", False):
-                chart_type = query_plan.get("chart_type", "line")
+                chart_type = query_plan.get("chart_type")  # 可能为 None，让 wrapper 自动推荐
                 chart_path = executor.draw_chart_wrapper(
                     df=df,
                     chart_type=chart_type,
-                    title=f"查询结果 - {request.message[:50]}"
+                    title=f"查询结果 - {request.message[:50]}",
+                    user_query=request.message,
+                    query_plan=query_plan
                 )
             
             # 分析结果

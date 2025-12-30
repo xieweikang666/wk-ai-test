@@ -4,12 +4,12 @@
 
 ### 1. 检查依赖
 ```bash
-python3 test_startup.py
+python3 install_deps.py
 ```
 
 ### 2. 验证代码
 ```bash
-python3 verify.py
+python3 self_check.py
 ```
 
 ### 3. 测试 CLI 启动
@@ -26,7 +26,7 @@ python3 -c "from app import app; print('FastAPI 应用导入成功')"
 
 ### 问题 1: sentence-transformers 未安装
 ```bash
-python3 fix_sentence_transformers.py
+pip3 install sentence-transformers==2.2.2
 ```
 
 ### 问题 2: 依赖缺失
@@ -34,8 +34,13 @@ python3 fix_sentence_transformers.py
 python3 install_deps.py
 ```
 
-### 问题 3: 导入错误
-运行 `python3 test_startup.py` 查看具体错误信息
+### 问题 3: huggingface_hub 版本问题
+```bash
+pip3 install huggingface-hub==0.16.4
+```
+
+### 问题 4: 导入错误
+运行 `python3 self_check.py` 查看具体错误信息
 
 ## 启动方式
 

@@ -125,7 +125,19 @@ class SimpleQueryPlanner:
         # 解析是否需要图表
         if "图" in user_query or "趋势" in user_query or "对比" in user_query:
             query_plan["need_chart"] = True
-            query_plan["chart_type"] = "bar" if "对比" in user_query else "line"
+            # 1. 尝试识别用户明确指定的图表类型
+            from utils.chart import detect_chart_type_from_query
+            explicit_type = detect_chart_type_from_query(user_query)
+            if explicit_type:
+                query_plan["chart_type"] = explicit_type
+            # 2. 否则根据关键词推断
+            elif "对比" in user_query:
+                query_plan["chart_type"] = "bar"
+            elif "趋势" in user_query:
+                query_plan["chart_type"] = "line"
+            # 3. 默认不指定，让后续根据数据特征自动选择
+            else:
+                query_plan["chart_type"] = None
         
         logger.info(f"生成QueryPlan: {json.dumps(query_plan, ensure_ascii=False, indent=2)}")
         return query_plan

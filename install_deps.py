@@ -145,10 +145,9 @@ if __name__ == "__main__":
         print("\n✅ huggingface_hub 版本正常")
     except ImportError:
         print("\n⚠️  检测到 huggingface_hub 版本问题")
-        print("   运行以下命令修复:")
-        print("   python3 fix_dependencies.py")
+        print("   请手动运行: pip install huggingface-hub==0.16.4")
     
     print("\n可以运行以下命令进行测试:")
-    print("  python3 verify.py      # 验证代码")
+    print("  python3 self_check.py  # 质量保证测试")
     print("  python3 cli.py          # 运行 CLI 测试")
 

@@ -39,7 +39,7 @@ class IntelligentSQLGenerator:
 
 ### 维度字段
 - task_name (String): 探测任务名称，如 edge_l1_detect, edge_l2_detect
-- src_isp (String): 源运营商 (chinatelecom/chinamobile/chinaunicom/chinatietong)
+- src_isp (String): 源运营商 (chinatelecom/chinamobile/chinaunicom)
 - src_province (String): 源省份 (zhejiang/jiangsu/beijing等)
 - hostname (String): 探测设备主机名
 - target_node (String): 目标节点标识
@@ -110,7 +110,7 @@ class IntelligentSQLGenerator:
 """
         
         try:
-            response = self.llm.chat([{"role": "user", "content": prompt}], temperature=0.3)
+            response = self.llm.chat([{"role": "user", "content": prompt}], temperature=0.2)
             if response and response.get("content"):
                 content = response["content"].strip()
                 # 尝试解析JSON
@@ -136,7 +136,7 @@ class IntelligentSQLGenerator:
         
         # 构建提示词
         prompt = f"""
-基于以下信息生成ClickHouse SQL查询：
+基于以下信息，生成ClickHouse SQL查询：
 
 ## 用户问题
 {user_query}

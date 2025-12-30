@@ -15,7 +15,7 @@ python3 install_deps.py
 ### 2. 验证代码
 
 ```bash
-python3 verify.py
+python3 self_check.py
 ```
 
 ### 3. 运行测试（CLI 模式）
@@ -49,7 +49,8 @@ curl -X POST "http://localhost:8000/chat" \
 #### 使用 Python 脚本
 
 ```bash
-python3 test_api.py
+# 使用 curl 或直接访问 http://localhost:8000/docs
+# 或运行 pytest tests/ -v 进行单元测试
 ```
 
 #### 使用浏览器
@@ -68,9 +69,10 @@ CLI 工具会输出：
 
 ## 问题排查
 
-1. **导入错误**: 运行 `python3 verify.py` 检查导入
+1. **导入错误**: 运行 `python3 self_check.py` 检查导入和分析质量
 2. **依赖缺失**: 运行 `python3 install_deps.py` 自动安装
-3. **sentence-transformers 安装失败**: 运行 `python3 fix_sentence_transformers.py`
-4. **数据库连接**: 检查 ClickHouse 配置是否正确
-5. **API 密钥**: 确认 LLM API 配置正确
+3. **sentence-transformers 安装失败**: 运行 `pip3 install sentence-transformers==2.2.2`
+4. **huggingface_hub 版本问题**: 运行 `pip3 install huggingface-hub==0.16.4`
+5. **数据库连接**: 检查 ClickHouse 配置是否正确
+6. **API 密钥**: 确认 LLM API 配置正确
 

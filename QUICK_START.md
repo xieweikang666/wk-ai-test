@@ -6,17 +6,14 @@
 # 方式一：自动安装（推荐）
 python3 install_deps.py
 
-# 如果 sentence-transformers 安装失败，运行修复脚本
-python3 fix_sentence_transformers.py
-
-# 如果遇到 huggingface_hub 版本问题，运行依赖修复脚本
-python3 fix_dependencies.py
-
 # 方式二：手动安装
 pip3 install -r requirements.txt
 
-# 如果仍有问题，单独安装 sentence-transformers
-pip3 install sentence-transformers
+# 如果 sentence-transformers 安装失败，单独安装
+pip3 install sentence-transformers==2.2.2
+
+# 如果遇到 huggingface_hub 版本问题，安装兼容版本
+pip3 install huggingface-hub==0.16.4
 ```
 
 ## CLI 命令行模式（推荐）
@@ -25,7 +22,7 @@ pip3 install sentence-transformers
 
 ```bash
 # 1. 验证代码（检查导入和逻辑）
-python3 verify.py
+python3 self_check.py
 
 # 2. 运行测试（使用默认问题）
 python3 cli.py

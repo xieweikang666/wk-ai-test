@@ -85,7 +85,7 @@ class QueryPlanner:
                 },
                 "chart_type": {
                     "type": "string",
-                    "enum": ["line", "bar", "scatter", "histogram"],
+                    "enum": ["line", "bar", "scatter", "histogram", "pie"],
                     "description": "图表类型，仅在 need_chart=true 时有效"
                 }
             },

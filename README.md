@@ -89,15 +89,34 @@ pip install -r requirements.txt
 pip install -r requirements-dev.txt
 ```
 
-#### 4. 配置环境变量
+#### 4. 配置应用
+
+**方式一：直接编辑 config.yml（推荐）**
+
 ```bash
-# 复制配置模板
+# 编辑配置文件，填写实际的API密钥和数据库密码
+vim config.yml  # 或使用其他编辑器
+
+# 主要配置项：
+# - ai.api_key: AI模型API密钥
+# - database.password: ClickHouse数据库密码
+# - database.addresses: 数据库连接地址列表
+```
+
+**方式二：使用环境变量**
+
+```bash
+# 复制环境变量模板
 cp .env.example .env
 
 # 编辑配置文件（必须设置）
 # OPENAI_API_KEY=your_api_key_here
 # CLICKHOUSE_PASSWORD=your_password_here
 ```
+
+**配置优先级**：环境变量 > config.yml > 默认值
+
+> 💡 **提示**：推荐使用 `config.yml` 方式，配置更集中、更易管理。敏感信息会自动被 `.gitignore` 排除，不会提交到代码库。
 
 ### 🚀 快速启动
 

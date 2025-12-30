@@ -18,3 +18,5 @@ static/*.jpeg
 *.log
 
 ._*
+
+node_modules

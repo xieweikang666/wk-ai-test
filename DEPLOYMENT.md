@@ -18,7 +18,18 @@ source venv/bin/activate  # Linux/Mac
 pip install -r requirements.txt
 ```
 
-### 2. 配置环境变量
+### 2. 配置应用
+
+**方式一：直接编辑 config.yml（推荐）**
+
+```bash
+# 编辑 config.yml 文件，填写实际的配置值
+vim config.yml  # 或使用其他编辑器
+
+# 重要：必须设置 ai.api_key 和 database.password
+```
+
+**方式二：使用环境变量**
 
 ```bash
 # 复制环境变量模板
@@ -27,6 +38,8 @@ cp .env.example .env
 # 编辑 .env 文件，填入实际的配置值
 # 重要：必须设置 OPENAI_API_KEY 和 CLICKHOUSE_PASSWORD
 ```
+
+**配置优先级**：环境变量 > config.yml > 默认值
 
 ### 3. 启动应用
 

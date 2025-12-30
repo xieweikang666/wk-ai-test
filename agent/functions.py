@@ -192,16 +192,20 @@ class QueryPlanExecutor:
     def draw_chart_wrapper(
         self,
         df: pd.DataFrame,
-        chart_type: str = "line",
-        title: Optional[str] = None
+        chart_type: Optional[str] = None,
+        title: Optional[str] = None,
+        user_query: Optional[str] = None,
+        query_plan: Optional[Dict[str, Any]] = None
     ) -> Optional[str]:
         """
         生成图表（包装函数）
         
         Args:
             df: 数据 DataFrame
-            chart_type: 图表类型
+            chart_type: 图表类型（如果为None，将自动推荐）
             title: 图表标题
+            user_query: 用户查询（用于智能推荐）
+            query_plan: 查询计划（用于智能推荐）
             
         Returns:
             图表路径，失败返回 None
@@ -211,6 +215,16 @@ class QueryPlanExecutor:
             return None
         
         try:
+            # 如果 chart_type 为 None，使用智能推荐
+            if chart_type is None:
+                from utils.chart import recommend_chart_type
+                chart_type = recommend_chart_type(
+                    df=df,
+                    user_query=user_query,
+                    query_plan=query_plan
+                )
+                logger.info(f"自动推荐图表类型: {chart_type}")
+            
             chart_path = draw_chart(
                 df=df,
                 chart_type=chart_type,

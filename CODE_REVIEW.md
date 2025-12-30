@@ -7,7 +7,7 @@
 - ✅ 删除 `test_direct.py`（功能已由 cli.py 提供）
 - ✅ 删除 `run_test_simple.py`（功能已由 cli.py 提供）
 - ✅ 删除 `test_query.py`（功能已由 cli.py 提供）
-- ✅ 删除 `check_imports.py`（功能已由 verify.py 提供）
+- ✅ 删除 `check_imports.py`（功能已由 self_check.py 提供）
 
 ### 2. 统一使用 python3
 - ✅ 所有脚本的 shebang 使用 `#!/usr/bin/env python3`
@@ -41,10 +41,9 @@ wk-ai-test/
 │   └── chart.py       # 图表生成
 ├── cli.py             # CLI 命令行工具（主要测试工具）
 ├── app.py             # FastAPI 主入口
-├── verify.py          # 代码验证脚本
+├── self_check.py      # 质量保证系统
 ├── install_deps.py    # 依赖安装脚本
-├── fix_sentence_transformers.py  # sentence-transformers 修复脚本
-├── test_api.py        # API 测试脚本
+├── tests/             # 单元测试目录
 ├── requirements.txt   # 依赖列表
 ├── README.md          # 主文档
 ├── QUICK_START.md     # 快速开始指南
@@ -65,13 +64,13 @@ wk-ai-test/
 1. 所有命令使用 `python3` 而不是 `python`
 2. 所有依赖安装使用 `pip3` 而不是 `pip`
 3. CLI 工具是主要的测试入口
-4. verify.py 用于代码验证
+4. self_check.py 用于质量保证和代码验证
 
 ## 使用建议
 
 ### 开发流程
 1. 安装依赖：`python3 install_deps.py`
-2. 验证代码：`python3 verify.py`
+2. 验证代码：`python3 self_check.py`
 3. 运行测试：`python3 cli.py -q "你的问题"`
 4. 启动服务：`python3 app.py`
 
